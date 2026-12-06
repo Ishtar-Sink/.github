@@ -596,6 +596,38 @@ export function paletteFor(seed: string): [string, string] {
 Mesmo id → mesma cor em todo cliente, sem round-trip ao servidor nem estado extra. Paleta
 repaginada para a família roxo–ciano; o Nebula mantém a variante rosa até migrar.
 
+### Paleta de gráficos
+
+> Decidido em 2026-12-06, na SPEC-007 da Vega (versão 0.4.0).
+
+Oito cores categóricas para séries de gráfico, nos temas claro e escuro, separadas da paleta de
+marca e das cores de estado. A paleta escura é **provisória**: ela será revista na spec do novo
+tema escuro. A primeira cor é o violeta da marca; a ordem é fixa.
+
+| Posição | Token | Variável CSS | Claro | Escuro (provisório) |
+|---|---|---|---|---|
+| 1 | `chart1` | `--chart-1` | `#6D4CE2` | `#9887EF` |
+| 2 | `chart2` | `--chart-2` | `#F47230` | `#E76624` |
+| 3 | `chart3` | `--chart-3` | `#0891B2` | `#06A3C4` |
+| 4 | `chart4` | `--chart-4` | `#F2A600` | `#D28E05` |
+| 5 | `chart5` | `--chart-5` | `#EE7FAC` | `#E24D8B` |
+| 6 | `chart6` | `--chart-6` | `#008A17` | `#0AAC23` |
+| 7 | `chart7` | `--chart-7` | `#257DE0` | `#338CED` |
+| 8 | `chart8` | `--chart-8` | `#EC4647` | `#EB6263` |
+
+Regra de uso:
+
+- A cor vem da posição da série, nunca do valor; esconder uma série não muda as outras.
+- No máximo oito cores; da nona série em diante, o resto vira "Outros", na cor neutra.
+- Duas ou mais séries sempre com legenda e tabela (o `ChartFrame` da Vega garante as duas).
+- As cores de estado (sucesso, aviso, perigo, informação) nunca viram série.
+- Sem eixo duplo.
+
+Paleta própria: é opcional. Sem ela, vale esta. Com ela, o produto sobrescreve `--chart-1` a
+`--chart-8` nos dois temas e roda `checkChartPalette` nos testes. A checagem confere, em
+OKLCH, a luminosidade de cada cor e o croma mínimo de 0,10, e exige separação mínima entre
+vizinhas de 8 em protan e deutan e de 15 na visão normal.
+
 ## Tipografia
 
 Par de fontes, não uma só — decidido durante o refinamento do Atria porque um produto com
